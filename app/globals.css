@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/*
+  Sistema de diseño — Restaurante Sendra
+  Paleta mediterránea: azul profundo del mar de Les Rotes, arena cálida,
+  terracota de la teja y el ladrillo. Todo el sitio consume estos tokens.
+*/
+@theme {
+  /* Mar — del azul nocturno al agua de la cala */
+  --color-mar-950: #05141f;
+  --color-mar-900: #0a2540;
+  --color-mar-800: #123354;
+  --color-mar-700: #1b4c74;
+  --color-mar-600: #2a6e93;
+  --color-mar-500: #4593b0;
+  --color-mar-300: #8fc0d1;
+  --color-mar-100: #d7e9ef;
+
+  /* Arena — fondos cálidos y papel */
+  --color-arena-50: #fdfbf6;
+  --color-arena-100: #f8f3e8;
+  --color-arena-200: #efe5d2;
+  --color-arena-300: #e0d0b1;
+  --color-arena-400: #c9b189;
+  --color-arena-600: #9a8663;
+
+  /* Terracota — acento, llamadas a la acción */
+  --color-terracota-300: #e8a488;
+  --color-terracota-400: #d9805f;
+  --color-terracota-500: #c2603f;
+  --color-terracota-600: #a44a2d;
+  --color-terracota-700: #833a23;
+
+  /* Oliva — detalles secundarios */
+  --color-oliva-500: #6e7f5c;
+  --color-oliva-700: #4c5940;
+
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+
+  --shadow-suave: 0 1px 2px rgb(10 37 64 / 0.04), 0 12px 32px -12px rgb(10 37 64 / 0.18);
+  --shadow-elevada: 0 2px 4px rgb(10 37 64 / 0.06), 0 28px 60px -24px rgb(10 37 64 / 0.35);
+
+  --animate-emerger: emerger 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes emerger {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Deja aire bajo la cabecera fija al saltar a un ancla. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-arena-50);
+    color: var(--color-mar-900);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /*
+    Cormorant sirve cifras elzevirianas por defecto: el "1" se confunde con
+    una "I" ("1968" se lee "I968"). Se fuerzan cifras de caja alta en todo el
+    sitio, que es lo que espera quien lee un precio o una hora.
+  */
+  .font-display,
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Foco visible y coherente en todo el sitio, sin depender del navegador. */
+  :focus-visible {
+    outline: 2px solid var(--color-terracota-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-terracota-300);
+    color: var(--color-mar-950);
+  }
+
+  /* Respeta a quien pide menos movimiento en el sistema operativo. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Antetítulo en versalitas que abre cada sección. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-terracota-600);
+  }
+
+  /* Filete decorativo bajo los títulos de sección. */
+  .filete::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    margin-top: 1rem;
+    background: linear-gradient(
+      90deg,
+      var(--color-terracota-500),
+      var(--color-arena-300)
+    );
+  }
+
+  .filete-centrado::after {
+    margin-inline: auto;
+  }
+}
+
+@layer components {
+  /*
+    Aparición al entrar en pantalla (componente Reveal).
+
+    El ocultado cuelga de `.js`, que añade un script en línea al cargar: sin
+    JavaScript la clase nunca llega y el contenido se ve tal cual, en lugar de
+    quedarse invisible para siempre.
+  */
+  .revelar {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js .revelar[data-oculto="true"] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+.data/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+.netlify
+npm-debug.log*
+yarn-error.log*
