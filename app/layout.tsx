@@ -116,16 +116,6 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="antialiased">
-        {/*
-          Marca que hay JavaScript antes de pintar. Las animaciones de
-          aparición sólo ocultan contenido bajo `.js`, así que sin JS la web
-          se ve entera en lugar de quedarse en blanco.
-        */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add("js")`,
-          }}
-        />
         {children}
         <script
           type="application/ld+json"
