@@ -16,7 +16,36 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://restaurantesendra.com";
+const SITE_URL_POR_DEFECTO = "https://restaurantesendra.com";
+
+/**
+ * URL publica del sitio, tomada de NEXT_PUBLIC_SITE_URL.
+ *
+ * Se valida a conciencia porque `new URL()` lanza una excepcion y aqui eso
+ * tumbaria la compilacion entera. Los dos casos reales que hay que aguantar:
+ * la variable declarada pero vacia (muy facil de hacer en el panel de Vercel)
+ * y un valor sin protocolo del tipo "midominio.com".
+ */
+function resolverSiteUrl(): string {
+  const configurada = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!configurada) return SITE_URL_POR_DEFECTO;
+
+  // Sin protocolo no es una URL válida; se asume https antes de comprobarla.
+  const candidata = /^https?:\/\//i.test(configurada)
+    ? configurada
+    : `https://${configurada}`;
+
+  try {
+    return new URL(candidata).toString().replace(/\/$/, "");
+  } catch {
+    console.warn(
+      `[seo] NEXT_PUBLIC_SITE_URL no es una URL válida (${configurada}); se usa ${SITE_URL_POR_DEFECTO}.`,
+    );
+    return SITE_URL_POR_DEFECTO;
+  }
+}
+
+const SITE_URL = resolverSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
